@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- `benchmarks/2026-12-08/`: the comparison rerun for resolve() on engine release 0.5.0 (names
+  read from a lower recogniser score): finding its own mentions, F1 89.3 on VoxEL (was 87.0)
+  and 93.0 on the development sets (was 91.9). The other services' answers are those of October.
 - `benchmarks/2026-10-19/`: the published comparison run, summaries and reports for VoxEL and the
   development sets, with how each service ran and how to reproduce it.
 - `tools/compare.py`: runs resolve() (API or open demo), Wikidata search (first hit),

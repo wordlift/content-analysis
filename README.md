@@ -306,7 +306,8 @@ python tools/compare.py --datasets results/voxel --out results/voxel-run \
 
 Published runs, with how each service ran: [`benchmarks/`](benchmarks/)
 (19 October 2026: resolve(), Google Cloud Natural Language, Dandelion,
-Entity-Fishing and the Wikidata first hit on VoxEL and the development sets).
+Entity-Fishing and the Wikidata first hit on VoxEL and the development sets;
+8 December 2026: resolve() run again on engine release 0.5.0).
 
 ## Status of the NIL-safe decision layer
 
