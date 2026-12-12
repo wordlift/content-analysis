@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- `benchmarks/2026-12-12/`: the comparison rerun for resolve() on engine release 0.6.0 (the ranker
+  reads candidates in two passes, for speed): finding its own mentions, F1 89.7 on VoxEL (was
+  89.3); the other figures are unchanged. The other services' answers are those of October.
 - `benchmarks/2026-12-08/`: the comparison rerun for resolve() on engine release 0.5.0 (names
   read from a lower recogniser score): finding its own mentions, F1 89.3 on VoxEL (was 87.0)
   and 93.0 on the development sets (was 91.9). The other services' answers are those of October.
