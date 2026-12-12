@@ -1,0 +1,20 @@
+{"id": "en-01", "text": "Manchester United beat Liverpool at Old Trafford on Sunday.", "mention": "Liverpool", "start": 23, "end": 32, "gold": "Q1130849"}
+{"id": "en-02", "text": "Liverpool is a city in the north west of England, on the River Mersey.", "mention": "Liverpool", "start": 0, "end": 9, "gold": "Q24826"}
+{"id": "en-03", "text": "Amazon opened a new warehouse in Seattle, where Jeff Bezos founded the company.", "mention": "Amazon", "start": 0, "end": 6, "gold": "Q3884"}
+{"id": "en-04", "text": "The Amazon flows through Brazil and Peru before reaching the Atlantic Ocean.", "mention": "Amazon", "start": 4, "end": 10, "gold": "Q3783"}
+{"id": "en-05", "text": "Students at Cambridge punt on the Cam, a short walk from King's College.", "mention": "Cambridge", "start": 12, "end": 21, "gold": "Q350"}
+{"id": "en-06", "text": "Harvard sits in Cambridge, across the Charles River from Boston.", "mention": "Cambridge", "start": 16, "end": 25, "gold": "Q49111"}
+{"id": "en-07", "text": "Java is the most populous island of Indonesia and holds its capital, Jakarta.", "mention": "Java", "start": 0, "end": 4, "gold": "Q3757"}
+{"id": "en-08", "text": "Oracle sued Google over the use of Java in Android.", "mention": "Java", "start": 35, "end": 39, "gold": "Q251"}
+{"id": "en-09", "text": "Jordan won six championships with the Chicago Bulls.", "mention": "Jordan", "start": 0, "end": 6, "gold": "Q41421"}
+{"id": "en-10", "text": "Jordan borders Israel and Saudi Arabia, and its capital is Amman.", "mention": "Jordan", "start": 0, "end": 6, "gold": "Q810"}
+{"id": "en-11", "text": "Darwin published On the Origin of Species years after visiting the Galapagos Islands.", "mention": "Darwin", "start": 0, "end": 6, "gold": "Q1035"}
+{"id": "en-12", "text": "Darwin is the capital of the Northern Territory in Australia.", "mention": "Darwin", "start": 0, "end": 6, "gold": "Q11568"}
+{"id": "en-13", "text": "Titanic won eleven Oscars, as many as Ben-Hur.", "mention": "Titanic", "start": 0, "end": 7, "gold": "Q44578"}
+{"id": "en-14", "text": "The Titanic sank in the Atlantic Ocean after leaving Southampton.", "mention": "Titanic", "start": 4, "end": 11, "gold": "Q25173"}
+{"id": "en-15", "text": "Georgia declared independence from the Soviet Union in 1991, with Tbilisi as its capital.", "mention": "Georgia", "start": 0, "end": 7, "gold": "Q230"}
+{"id": "en-16", "text": "Atlanta is the capital of Georgia and the home of Coca-Cola.", "mention": "Georgia", "start": 26, "end": 33, "gold": "Q1428"}
+{"id": "en-17", "text": "The fictional Nemeris Institute for Lunar Cartography published its atlas.", "mention": "Nemeris Institute for Lunar Cartography", "start": 14, "end": 53, "gold": "NIL"}
+{"id": "en-18", "text": "In our fictional story Dr. Helena Voss directs the Nemeris Institute for Lunar Cartography.", "mention": "Dr. Helena Voss", "start": 23, "end": 38, "gold": "NIL"}
+{"id": "en-19", "text": "The imaginary port of Vellunara Quay lies beyond the western reef.", "mention": "Vellunara Quay", "start": 22, "end": 36, "gold": "NIL"}
+{"id": "en-20", "text": "In this story Kestrelune Press prints maps for the imaginary port.", "mention": "Kestrelune Press", "start": 14, "end": 30, "gold": "NIL"}
