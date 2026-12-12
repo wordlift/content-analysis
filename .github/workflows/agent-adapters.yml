@@ -1,0 +1,20 @@
+name: Check optional framework tools
+on:
+  push:
+    branches: [measure/resolve-tools-dec12]
+permissions:
+  contents: read
+jobs:
+  adapters:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install httpx pyyaml langchain-core llama-index-core
+      - run: python -c "import langchain_core, llama_index.core"
+      - run: python -m unittest discover -s tests -p test_discovery.py -v
