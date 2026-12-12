@@ -16,8 +16,8 @@ F1 (precision and recall in each `summary.md`):
 | System | Mentions | VoxEL | Development sets |
 | --- | --- | --- | --- |
 | resolve() | given | 91.8 | 92.4 |
+| resolve() | found by the service | 90.2 | 93.0 |
 | Google Cloud Natural Language | found by the service | 89.9 | 89.5 |
-| resolve() | found by the service | 89.7 | 93.0 |
 | Dandelion | found by the service | 85.7 | 92.0 |
 | Entity-Fishing | given | 77.7 | 80.1 |
 | Wikidata search, first hit | the name alone | 75.5 | 82.3 |
@@ -27,15 +27,25 @@ the head to head per mention; `report.json` has every number.
 
 ## How they ran
 
-- resolve(): the WordLift API, release 0.6.0, on 12 December 2026. "Given": the
-  gold spans; "found": the text alone, at the default threshold. Since this
-  release the ranker reads a mention's candidates in two passes: a first few,
-  and the rest only when none of them is a confident answer. It was made for
-  speed (about half the ranking work per request). That is the whole
-  difference from the [run of 8 December](../2026-12-08/): "found" goes from
-  89.3 to 89.7 on VoxEL (839 to 842 correct links, 35 to 31 wrong); "given" on
-  VoxEL and both figures on the development sets are unchanged. VoxEL was not
-  used to choose the rule.
+- resolve(): the WordLift API, release 0.7.0, on 12 December 2026. "Given": the
+  gold spans; "found": the text alone, at the default threshold. Two releases
+  went live that day, and each was run:
+  - 0.6.0: the ranker reads a mention's candidates in two passes, a first few
+    and the rest only when none of them is a confident answer (about half the
+    ranking work per request). "Found" on VoxEL went from 89.3 on
+    [8 December](../2026-12-08/) to 89.7 (839 to 842 correct links, 35 to 31
+    wrong).
+  - 0.7.0: names are read from a lower recogniser score in German too, as in
+    the other languages since 8 December. German capitalises every noun, so
+    there a name is told from a common noun by the English label of the entity
+    it links to ("Buddenbrooks" stays, "Krieg", war, does not). "Found" on
+    VoxEL goes from 89.7 to 90.2 (842 to 851 correct links, 31 wrong on both
+    sides); all nine new links are in the German articles (82.5 to 85.5).
+  "Given" on VoxEL and both figures on the development sets are unchanged by
+  either release. No rule or threshold was chosen on VoxEL. A check on
+  7 December had shown that German names were being missed there, which is why
+  German was looked at; the rule itself was fixed before its output on VoxEL
+  was read. The files here are the run on 0.7.0.
 - Google Cloud Natural Language v1 `analyzeEntities`, Dandelion `datatxt-nex`
   (default `min_confidence` 0.6) and the Wikidata first hit (`wbsearchentities`
   in the document's language) on 18 October 2026; Entity-Fishing 0.0.6 run
