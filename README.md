@@ -41,6 +41,10 @@ knowledge graph or vocabulary, and hand mention, context and candidates to a
 
 Open where you build. Proprietary where we resolve.
 
+## Try the same name in two contexts
+
+[Run the Colab notebook](https://colab.research.google.com/github/wordlift/content-analysis/blob/main/examples/discovery/resolve.ipynb) · [Compare 20 cases and inspect the errors](examples/discovery/) · [Postman collection](examples/discovery/WordLift-Resolve.postman_collection.json) · [LangChain and LlamaIndex](examples/discovery/agent_tools.py) · [Hugging Face demo](https://huggingface.co/spaces/WordLift/resolve-entity-linking) · [Public MCP server](https://registry.modelcontextprotocol.io/?q=io.github.wordlift%2Fresolve)
+
 ## Get a key
 
 Every call to the hosted API needs a WordLift key in `Authorization: Key <key>`.

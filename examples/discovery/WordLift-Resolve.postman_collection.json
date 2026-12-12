@@ -1,0 +1,231 @@
+{
+  "info": {
+    "name": "WordLift resolve() | From mentions to identities",
+    "description": "# WordLift resolve()\n\nWhich Jordan? Try the first three requests without an API key. Compare the basketball player with the country, then try two invented names. A decision of `unresolved` means the evidence was insufficient. It does not prove a person or organization does not exist.\n\n**[Migrating from Azure Entity Linking? Start with the WordLift migration guide.](https://docs.wordlift.io/developer-resources/resolve/migrate-from-azure-entity-linking/)**\n\n## Public demo\nUse public English text only, up to 600 characters and 10 requests/minute per IP. [Interactive Space](https://huggingface.co/spaces/WordLift/resolve-entity-linking) · [MCP Registry](https://registry.modelcontextprotocol.io/?q=io.github.wordlift%2Fresolve)\n\n## Account examples\nSet `accountId` and `WL_KEY` in a private local environment. Keep the key out of shared values and exports. The final three requests consume your API quota. Compare Wikidata, your knowledge graph with Wikidata fallback, and a vocabulary supplied in the request.\n\n[API reference](https://docs.wordlift.io/developer-resources/resolve/) · [Get a free key](https://wordlift.io/resolve/#access)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Public demo | Michael Jordan in basketball",
+      "request": {
+        "method": "POST",
+        "url": "https://resolve.wordlift.io/demo/resolve",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"text\": \"Michael Jordan won six NBA championships with the Chicago Bulls.\",\n  \"language\": \"en\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "description": "Look for Michael Jordan (Q41421)."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Mention decisions\", () => { const m = pm.response.json().mentions; pm.expect(m).to.be.an(\"array\"); m.forEach(x => pm.expect(x.status).to.be.oneOf([\"resolved\",\"unresolved\"])); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Public demo | Jordan in geography",
+      "request": {
+        "method": "POST",
+        "url": "https://resolve.wordlift.io/demo/resolve",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"text\": \"Jordan borders Israel and Saudi Arabia. Amman is its capital.\",\n  \"language\": \"en\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "description": "Look for the country Jordan (Q810)."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Mention decisions\", () => { const m = pm.response.json().mentions; pm.expect(m).to.be.an(\"array\"); m.forEach(x => pm.expect(x.status).to.be.oneOf([\"resolved\",\"unresolved\"])); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Public demo | Unresolved names (NIL)",
+      "request": {
+        "method": "POST",
+        "url": "https://resolve.wordlift.io/demo/resolve",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"text\": \"Dr. Helena Voss founded the fictional Nemeris Institute for Lunar Cartography.\",\n  \"language\": \"en\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "description": "Inspect the reason for each unresolved mention."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Mention decisions\", () => { const m = pm.response.json().mentions; pm.expect(m).to.be.an(\"array\"); m.forEach(x => pm.expect(x.status).to.be.oneOf([\"resolved\",\"unresolved\"])); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Account | Wikidata",
+      "request": {
+        "method": "POST",
+        "url": "https://api.wordlift.io/accounts/{{accountId}}/resolve",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Key {{WL_KEY}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"text\": \"WordLift is based in Rome.\",\n  \"language\": \"en\",\n  \"dataset_uri\": \"wikidata://public\",\n  \"include\": [\n    \"evidence\",\n    \"candidates\"\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "description": "Inspect candidates and evidence from Wikidata."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Mention decisions\", () => { const m = pm.response.json().mentions; pm.expect(m).to.be.an(\"array\"); m.forEach(x => pm.expect(x.status).to.be.oneOf([\"resolved\",\"unresolved\"])); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Account | Knowledge graph first",
+      "request": {
+        "method": "POST",
+        "url": "https://api.wordlift.io/accounts/{{accountId}}/resolve",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Key {{WL_KEY}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"text\": \"WordLift is based in Rome.\",\n  \"language\": \"en\",\n  \"dataset_uri\": \"wordlift://dataset/me,wikidata://public\",\n  \"include\": [\n    \"evidence\",\n    \"candidates\"\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "description": "Check your graph for an identity before falling back to Wikidata."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Mention decisions\", () => { const m = pm.response.json().mentions; pm.expect(m).to.be.an(\"array\"); m.forEach(x => pm.expect(x.status).to.be.oneOf([\"resolved\",\"unresolved\"])); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Account | Product vocabulary",
+      "request": {
+        "method": "POST",
+        "url": "https://api.wordlift.io/accounts/{{accountId}}/resolve",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Key {{WL_KEY}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"text\": \"Atlas is our travel guide.\",\n  \"language\": \"en\",\n  \"dataset_uri\": \"inline\",\n  \"mentions\": [\n    {\n      \"text\": \"Atlas\",\n      \"start\": 0,\n      \"end\": 5\n    }\n  ],\n  \"dataset\": {\n    \"entities\": [\n      {\n        \"id\": \"urn:demo:guide\",\n        \"name\": \"Atlas\",\n        \"description\": \"Travel guide for visitors\"\n      },\n      {\n        \"id\": \"urn:demo:desk\",\n        \"name\": \"Atlas\",\n        \"description\": \"Adjustable office desk\"\n      }\n    ]\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "description": "Resolve Atlas against two invented product records. Inspect the returned identifier."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Mention decisions\", () => { const m = pm.response.json().mentions; pm.expect(m).to.be.an(\"array\"); m.forEach(x => pm.expect(x.status).to.be.oneOf([\"resolved\",\"unresolved\"])); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
