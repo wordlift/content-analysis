@@ -5,7 +5,7 @@
 | System | Precision | Recall | F1 | Correct | Wrong | No answer |
 | --- | --- | --- | --- | --- | --- | --- |
 | resolve() (API) | 96.0 | 88.0 | 91.8 | 884 | 37 | 84 |
-| resolve() (API, own mentions) | 96.4 | 83.8 | 89.7 | 842 | 31 | 132 |
+| resolve() (API, own mentions) | 96.5 | 84.7 | 90.2 | 851 | 31 | 123 |
 | Wikidata search, first hit | 76.0 | 74.9 | 75.5 | 753 | 238 | 14 |
 | Entity-Fishing | 88.8 | 69.2 | 77.7 | 695 | 88 | 222 |
 | Dandelion | 95.1 | 78.0 | 85.7 | 784 | 40 | 181 |
@@ -16,7 +16,7 @@ F1 by language:
 | System | English | Italian | French | German | Spanish |
 | --- | --- | --- | --- | --- | --- |
 | resolve() (API) | 93.1 | 92.6 | 91.1 | 87.0 | 94.9 |
-| resolve() (API, own mentions) | 91.1 | 92.0 | 89.1 | 82.5 | 93.0 |
+| resolve() (API, own mentions) | 91.1 | 92.0 | 89.1 | 85.5 | 93.0 |
 | Wikidata search, first hit | 60.7 | 84.8 | 70.3 | 76.3 | 85.2 |
 | Entity-Fishing | 80.7 | 57.1 | 69.0 | 87.9 | 89.0 |
 | Dandelion | 81.5 | 88.9 | 86.5 | 81.0 | 90.2 |
@@ -34,8 +34,8 @@ resolve() (API, own mentions) by decision path:
 | Path | Answered | Correct | Accuracy | Declined |
 | --- | --- | --- | --- | --- |
 | fast | 218 | 215 | 98.6 | 0 |
-| none | 0 | 0 |  | 130 |
-| reranked | 655 | 627 | 95.7 | 2 |
+| none | 0 | 0 |  | 121 |
+| reranked | 664 | 636 | 95.8 | 2 |
 
 Head to head with resolve() (API), per mention:
 

@@ -104,14 +104,14 @@
       "gets_spans": false,
       "overall": {
         "mentions": 1005,
-        "correct": 842,
+        "correct": 851,
         "wrong": 31,
-        "no_answer": 132,
+        "no_answer": 123,
         "unsupported": 0,
         "errors": 0,
-        "precision": 0.9644902634593356,
-        "recall": 0.8378109452736319,
-        "f1": 0.8966986155484559
+        "precision": 0.9648526077097506,
+        "recall": 0.8467661691542289,
+        "f1": 0.9019607843137254
       },
       "by_language": {
         "en": {
@@ -149,14 +149,14 @@
         },
         "de": {
           "mentions": 201,
-          "correct": 144,
+          "correct": 153,
           "wrong": 4,
-          "no_answer": 53,
+          "no_answer": 44,
           "unsupported": 0,
           "errors": 0,
-          "precision": 0.972972972972973,
-          "recall": 0.7164179104477612,
-          "f1": 0.825214899713467
+          "precision": 0.9745222929936306,
+          "recall": 0.7611940298507462,
+          "f1": 0.8547486033519553
         },
         "es": {
           "mentions": 201,
@@ -179,11 +179,11 @@
         "none": {
           "answered": 0,
           "correct": 0,
-          "declined": 130
+          "declined": 121
         },
         "reranked": {
-          "answered": 655,
-          "correct": 627,
+          "answered": 664,
+          "correct": 636,
           "declined": 2
         }
       }
