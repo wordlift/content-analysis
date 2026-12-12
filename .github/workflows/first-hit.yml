@@ -1,0 +1,16 @@
+name: Wikidata first hit
+on:
+  push:
+    branches: [measure/resolve-wikidata-dec12]
+permissions:
+  contents: read
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: pip install httpx pyyaml
+      - run: python -u -m examples.discovery.first_hit
